@@ -58,5 +58,3 @@ python src/build_report.py
 ├── validation_predictions.csv            # Final 12,000 predictions (load_id,predicted_rate)
 └── requirements.txt
 ```
-
-> Note: Generated report outputs (`reports/` and `scorer_results/`) are excluded from Git via `.gitignore` and can be reproduced locally with the commands above.
