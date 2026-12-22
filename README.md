@@ -8,11 +8,13 @@ End-to-end ML pipeline predicting freight `posted_rate` for 12,000 future loads 
 - **Avoided `market_index` seasonal divergence**: `market_index` drops sharply in Aug–Oct while posted RPM remains steady, hurting Sep–Oct CV by **+$31.65 MAE** when included.
 - **Data cleaning**: fixed sign-flipped negative `weight` values (292 train / 145 val), median-imputed missing `weight`, and filtered extreme target outliers outside `[1.1, 4.5] $/mi` from training folds only (~1.39%).
 - **Spatial generalization**: 8 cities (~12% of validation rows) never appear in `train_test.csv`. Using continuous geometric features (`lat/lon`, deltas, midpoint, haversine, circuity, bearing) yields **$36.43 MAE (1.55% MAPE)** on 5-fold leave-city-out CV.
-- **Final model**: Weighted `log(RPM)` ensemble of **XGBoost (0.45) + LightGBM (0.35) + HistGradientBoostingRegressor (0.20)** with periodic Fourier calendar harmonics (`k=4`).
-  - 3-fold expanding temporal CV mean (clean): **RMSE $104.19 | MAE $52.24 | MAPE 2.19%**
-  - Fold 3 (Sep–Oct 2025, clean): **RMSE $110.55 | MAE $40.18 | MAPE 1.67%**
+- **Final model**: Weighted `log(RPM)` ensemble of **XGBoost (0.45) + LightGBM (0.35) + HistGradientBoostingRegressor (0.20)** with periodic Fourier calendar harmonics (`k=4`) and deterministic settings (`n_jobs=1`, LightGBM `deterministic=True` / `force_col_wise=True`, HGB `early_stopping=False`).
+  - 3-fold expanding temporal CV mean (clean): **RMSE $103.82 | MAE $52.15 | MAPE 2.20%**
+  - Fold 3 (Sep–Oct 2025, clean): **RMSE $110.89 | MAE $40.50 | MAPE 1.68%**
 
 ## Setup & Run Instructions
+
+Tested on **Python 3.14.4** with exact pinned versions in `requirements.txt` for reproducible results:
 
 ```bash
 python -m venv .venv

@@ -122,7 +122,7 @@ def fit_ensemble(X_tr: pd.DataFrame, y_tr_log: np.ndarray, seed: int = 42) -> di
         reg_alpha=0.1,
         reg_lambda=1.0,
         random_state=seed,
-        n_jobs=-1,
+        n_jobs=1,
         tree_method="hist",
         verbosity=0,
     )
@@ -136,7 +136,9 @@ def fit_ensemble(X_tr: pd.DataFrame, y_tr_log: np.ndarray, seed: int = 42) -> di
         reg_alpha=0.1,
         reg_lambda=1.0,
         random_state=seed,
-        n_jobs=-1,
+        n_jobs=1,
+        deterministic=True,
+        force_col_wise=True,
         verbose=-1,
     )
     m_hgb = HistGradientBoostingRegressor(
@@ -145,6 +147,7 @@ def fit_ensemble(X_tr: pd.DataFrame, y_tr_log: np.ndarray, seed: int = 42) -> di
         max_leaf_nodes=31,
         min_samples_leaf=30,
         l2_regularization=1.0,
+        early_stopping=False,
         random_state=seed,
     )
     m_xgb.fit(X_tr, y_tr_log)
