@@ -99,9 +99,9 @@ def main() -> None:
         doc,
         ["Metric", "3-Fold Expanding Temporal CV (Clean)", "Fold 3: Sep–Oct 2025 (Clean)", "Leave-City-Out (5-Fold)"],
         [
-            ["RMSE ($)", "$104.19", "$110.55", "$71.07 (LGBM)"],
-            ["MAE ($)", "$52.24", "$40.18", "$36.43 (LGBM)"],
-            ["MAPE (%)", "2.19%", "1.67%", "1.55% (LGBM)"],
+            ["RMSE ($)", "$103.82", "$110.89", "$71.07 (LGBM)"],
+            ["MAE ($)", "$52.15", "$40.50", "$36.43 (LGBM)"],
+            ["MAPE (%)", "2.20%", "1.68%", "1.55% (LGBM)"],
         ],
     )
     doc.add_paragraph(
@@ -214,7 +214,7 @@ def main() -> None:
         doc,
         FIG_DIR / "fig3_cv_comparison.png",
         "Figure 3: Random K-fold creates a severe illusion of accuracy with quote_signal. "
-        "Under honest expanding temporal CV, our clean ensemble achieves the lowest error ($52.24 MAE mean; $40.18 on Sep–Oct).",
+        "Under honest expanding temporal CV, our clean ensemble achieves the lowest error ($52.15 MAE mean; $40.50 on Sep–Oct).",
     )
 
     # 4. Model Comparison & Final Architecture
@@ -242,13 +242,13 @@ def main() -> None:
             ["HGB (no MI, no QS)", "$110.94", "$58.46", "2.44%", "$110.45"],
             ["LGBM (no MI, no QS)", "$110.18", "$57.61", "2.42%", "$109.63"],
             ["XGBoost (no MI, no QS)", "$99.37", "$48.24", "2.02%", "$100.38"],
-            ["Final Ensemble (0.45 XGB + 0.35 LGB + 0.20 HGB, k=4)", "$104.19", "$52.24", "2.19%", "$104.33"],
+            ["Final Ensemble (0.45 XGB + 0.35 LGB + 0.20 HGB, k=4)", "$103.82", "$52.15", "2.20%", "$104.23"],
         ],
     )
     doc.add_paragraph(
         "The final ensemble was selected because it balances XGBoost's strong generalization on "
         "shorter histories (Fold 1) with LightGBM and HGB's best performance on the most recent "
-        "2-month window (Fold 3 Sep–Oct: $40.18 MAE, 1.67% MAPE vs. $42.39 for XGBoost alone)."
+        "2-month window (Fold 3 Sep–Oct: $40.50 MAE, 1.68% MAPE vs. $42.39 for XGBoost alone)."
     )
     add_figure(
         doc,
@@ -272,7 +272,7 @@ def main() -> None:
         width_in=6.5,
     )
     doc.add_paragraph(
-        "Predicted rates span $789.56 to $813.60 (mean $801.57), sitting cleanly between observed "
+        "Predicted rates span $788.22 to $811.97 (mean $799.82), sitting cleanly between observed "
         "October 2025 (~$815) and January 2025 (~$783) Dry Van rates normalized to 360 miles on this lane. "
         "The curve reproduces the realistic freight-market weekly rhythm—peaking each Thursday and "
         "dipping each Sunday—with no step artifacts or corrupted spikes."

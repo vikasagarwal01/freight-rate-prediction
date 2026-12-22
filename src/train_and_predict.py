@@ -241,7 +241,7 @@ def save_report_figures(train_raw: pd.DataFrame, val_raw: pd.DataFrame,
         "Temporal CV\nLGBM + market_index\n[Ablation]",
         "Temporal CV\nXGB + LGB + HGB\n[FINAL ENSEMBLE]",
     ]
-    maes = [27.34, 73.42, 56.38, 52.24]
+    maes = [27.34, 73.42, 56.38, 52.15]
     bar_colors = ["#B0BEC5", "#C85A32", "#E09F3E", "#064A56"]
     fig, ax = plt.subplots(figsize=(8.8, 3.8), dpi=180)
     bars = ax.bar(labels, maes, color=bar_colors, width=0.58)
